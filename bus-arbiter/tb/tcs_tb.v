@@ -23,21 +23,18 @@ initial begin
     forever #5 clk = ~clk;
 end
 
+// Reference model, written differently from the design: scan the masters from
+// lowest to highest priority, so the last active request found wins.
 function [3:0] expected_value;
     input [3:0] request;
     input [3:0] previous_grant;
+    integer m;
 
     begin
-        if (request[3])
-            expected_value = 4'b1000;
-        else if (request[2])
-            expected_value = 4'b0100;
-        else if (request[1])
-            expected_value = 4'b0010;
-        else if (request[0])
-            expected_value = 4'b0001;
-        else
-            expected_value = previous_grant;
+        expected_value = previous_grant;
+        for (m = 0; m < 4; m = m + 1)
+            if (request[m])
+                expected_value = 4'd1 << m;
     end
 endfunction
 
@@ -157,6 +154,40 @@ initial begin
     else begin
         $display("PASS: Synchronous update | grant=%b", grant);
     end
+
+    $display("");
+    $display("Testing reset during an active request...");
+
+    // Grant M3 first, so that a working reset must change the grant
+    @(negedge clk);
+    req = 4'b1000;
+
+    @(posedge clk);
+    #1;
+
+    if (grant !== 4'b1000) begin
+        $display("FAIL: M3 grant | grant=%b | expected=1000", grant);
+        errors = errors + 1;
+    end
+    else begin
+        $display("PASS: M3 granted | grant=%b", grant);
+    end
+
+    @(negedge clk);
+    reset = 1'b1;
+
+    @(posedge clk);
+    #1;
+
+    if (grant !== 4'b0001) begin
+        $display("FAIL: Reset during request | grant=%b | expected=0001", grant);
+        errors = errors + 1;
+    end
+    else begin
+        $display("PASS: Reset overrides request | grant=%b", grant);
+    end
+
+    reset = 1'b0;
 
     $display("");
     $display("========================================");

@@ -30,7 +30,7 @@ Grants a shared bus to one of four masters. Placed 3rd in the TCS Hackathon.
 
 ## Verification
 
-The self-checking testbench compares the design with a reference function. It covers reset, all 16 request combinations, one-hot grants, bus parking and clock-edge-only updates. Every check passes in ModelSim and Icarus Verilog.
+The self-checking testbench compares the design with an independent reference model, which scans the masters in a loop instead of repeating the design's if-else chain. It covers reset, reset during an active request, all 16 request combinations, one-hot grants, bus parking and clock-edge-only updates. Every check passes in Icarus Verilog.
 
 ```
 iverilog -o tcs_sim rtl/tcs.v tb/tcs_tb.v
@@ -38,6 +38,8 @@ vvp tcs_sim
 ```
 
 Expected result: `ALL TESTS PASSED`.
+
+The ModelSim screenshots below are from the original hackathon testbench, before the reset-during-request test was added.
 
 ![ModelSim transcript](images/modelsim-transcript.png)
 
@@ -47,7 +49,6 @@ Expected result: `ALL TESTS PASSED`.
 
 - A constant request from M3 can starve the other masters. Round-robin arbitration would fix this.
 - `req` must already be synchronous to `clk`.
-- Reset is tested only while no master is requesting.
 
 ## Files
 
