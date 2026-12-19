@@ -27,9 +27,21 @@ vvp knn_tb
 
 The testbench applies eight points covering both classes, the edges and the boundary region. Expected last line: `All 8 tests passed`.
 
+## Quartus II results
+
+Full compilation in Quartus II 13.0 SP1 for EP2C35F672C6:
+
+| Result | Value |
+|---|---|
+| Logic elements | 1,493 of 33,216 (4%) |
+| Registers | 0 |
+| Embedded multipliers | 0 |
+| Pins | 17 |
+| Worst input-to-output delay (slow model) | 142.0 ns, `test_y[5]` to `predicted` |
+
 ## Limitations
 
-- The three selection stages are chained, so the combinational path is long. Registers between the stages would raise the clock speed.
+- The three selection stages are chained, so the combinational path is long: 142 ns limits it to about 7 million classifications per second. Pipeline registers between the stages would raise the throughput.
 - Training samples are fixed at synthesis. A larger set would need block RAM and a sequential search.
 
 ## Files
