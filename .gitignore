@@ -1,0 +1,22 @@
+# Simulation
+*.vcd
+*.vvp
+*.wlf
+work/
+transcript
+knn_tb
+
+# Quartus
+db/
+incremental_db/
+output_files/
+*.qws
+*.bak
+
+# Keil
+*.lst
+*.obj
+*.OBJ
+*.LST
+Objects/
+Listings/
