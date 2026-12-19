@@ -5,6 +5,7 @@
 work/
 transcript
 knn_tb
+tcs_sim
 
 # Quartus
 db/

@@ -30,7 +30,14 @@ Grants a shared bus to one of four masters. Placed 3rd in the TCS Hackathon.
 
 ## Verification
 
-The self-checking testbench compares the design with an independent reference model. It covers reset, all 16 request combinations, bus parking and clock-edge-only updates. Every check passes in ModelSim.
+The self-checking testbench compares the design with a reference function. It covers reset, all 16 request combinations, one-hot grants, bus parking and clock-edge-only updates. Every check passes in ModelSim and Icarus Verilog.
+
+```
+iverilog -o tcs_sim rtl/tcs.v tb/tcs_tb.v
+vvp tcs_sim
+```
+
+Expected result: `ALL TESTS PASSED`.
 
 ![ModelSim transcript](images/modelsim-transcript.png)
 
@@ -40,3 +47,10 @@ The self-checking testbench compares the design with an independent reference mo
 
 - A constant request from M3 can starve the other masters. Round-robin arbitration would fix this.
 - `req` must already be synchronous to `clk`.
+- Reset is tested only while no master is requesting.
+
+## Files
+
+- `rtl/tcs.v`: arbiter
+- `tb/tcs_tb.v`: testbench
+- `quartus/`: Quartus II 13.0 SP1 project for Cyclone II EP2C35

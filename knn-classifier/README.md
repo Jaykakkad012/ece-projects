@@ -31,3 +31,9 @@ The testbench applies eight points covering both classes, the edges and the boun
 
 - The three selection stages are chained, so the combinational path is long. Registers between the stages would raise the clock speed.
 - Training samples are fixed at synthesis. A larger set would need block RAM and a sequential search.
+
+## Files
+
+- `rtl/knn_classifier.v`: classifier
+- `tb/knn_classifier_tb.v`: testbench
+- `quartus/`: Quartus II 13.0 SP1 project for Cyclone II EP2C35, with board pin assignments
