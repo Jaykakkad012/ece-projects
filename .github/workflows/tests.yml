@@ -1,0 +1,28 @@
+name: Testbenches
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Bus arbiter
+        working-directory: bus-arbiter
+        run: |
+          iverilog -o tcs_sim rtl/tcs.v tb/tcs_tb.v
+          vvp tcs_sim | tee sim.log
+          grep -q "ALL TESTS PASSED" sim.log
+
+      - name: KNN classifier
+        working-directory: knn-classifier
+        run: |
+          iverilog -o knn_tb rtl/knn_classifier.v tb/knn_classifier_tb.v
+          vvp knn_tb | tee sim.log
+          grep -q "All 8 tests passed" sim.log

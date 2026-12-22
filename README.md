@@ -1,5 +1,7 @@
 # ECE projects
 
+[![Testbenches](https://github.com/Jaykakkad012/ece-projects/actions/workflows/tests.yml/badge.svg)](https://github.com/Jaykakkad012/ece-projects/actions/workflows/tests.yml)
+
 Digital design and embedded systems projects by Jay Kakkad, B.Tech Electronics and Communication Engineering, Nirma University.
 
 | Project | What it does | Tools |
