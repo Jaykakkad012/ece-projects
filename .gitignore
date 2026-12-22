@@ -6,6 +6,7 @@ work/
 transcript
 knn_tb
 tcs_sim
+sim.log
 
 # Quartus
 db/
